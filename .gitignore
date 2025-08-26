@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+
+# Virtual environments
+venv/
+.venv/
+
+# MyPy & Pytest
+.mypy_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environments
+.env
+
+# Editors & OS
+.vscode/
+.idea/
+.DS_Store
+
+# Node (in case of JS tooling later)
+node_modules/

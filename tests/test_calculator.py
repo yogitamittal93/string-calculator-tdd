@@ -17,3 +17,8 @@ def test_newline_as_delimiter():
 
 def test_custom_delimiter():
     assert add("//;\n1;2") == 3
+
+def test_negative_numbers_raise():
+    with pytest.raises(ValueError) as exc:
+        add("1,-2,3,-4")
+    assert "negative numbers not allowed -2,-4" in str(exc.value)
