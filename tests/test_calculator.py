@@ -1,3 +1,4 @@
+import pytest
 from string_calculator.calculator import add
 
 def test_empty_string_returns_zero():
@@ -22,3 +23,13 @@ def test_negative_numbers_raise():
     with pytest.raises(ValueError) as exc:
         add("1,-2,3,-4")
     assert "negative numbers not allowed -2,-4" in str(exc.value)
+
+def test_rejects_consecutive_delimiters():
+    with pytest.raises(ValueError) as exc:
+        add("1,,2")
+    assert "invalid empty number" in str(exc.value)
+
+def test_rejects_trailing_delimiter():
+    with pytest.raises(ValueError) as exc:
+        add("1,2,")
+    assert "invalid empty number" in str(exc.value)
