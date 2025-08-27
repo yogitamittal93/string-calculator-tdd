@@ -49,7 +49,7 @@ def test_empty_bracketed_delimiter_raises():
         add("//[]\n1")
 
 def test_invalid_single_delimiter_length_raises():
-    with pytest.raises(ValueError, match="single custom delimiter must be one character or use \[delim\] form"):
+    with pytest.raises(ValueError, match=r"single custom delimiter must be one character or use \[delim\] form"):
         add("//ab\n1ab2")
 
 def test_negative_numbers_raise_all():
