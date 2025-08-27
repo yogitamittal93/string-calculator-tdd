@@ -86,3 +86,8 @@ def test_input_too_large():
     long_input = "1" * (MAX_INPUT_LEN + 1)
     with pytest.raises(ParseError, match="input too large"):
         add(long_input)
+
+def test_ignore_numbers_greater_than_1000():
+    assert add("2,1001") == 2
+    assert add("1000,2") == 1002
+    assert add("1001,1002,3") == 3
